@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoe lang heb ik nog? Bedenktijd en garantie berekenen</title>
+<meta name="description" content="Vul je leveringsdatum in en zie tot wanneer je een online aankoop kunt herroepen of garantie hebt, met een kant-en-klare brief.">
+<style>
+:root{--tekst:#1b1f2a;--zacht:#5d6473;--accent:#3346b5;--licht:#e9ecfa;--rand:#e1e3ea}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;color:var(--tekst);background:#f5f5f8}
+header{background:var(--accent);color:#fff;font-weight:800;padding:14px 16px}
+header div,main,footer{max-width:640px;margin:0 auto}
+main,footer{padding:16px}
+h1{font-size:1.8rem;line-height:1.2;margin:20px 0 8px}
+h2{font-size:1.15rem}
+.kaart{background:#fff;border:1px solid var(--rand);border-radius:14px;padding:4px 20px 18px;margin:16px 0}
+.keuze{display:flex;gap:10px;flex-wrap:wrap}
+button,input,textarea,select{font:inherit}
+.keuze button{flex:1 1 220px;background:#fff;border:2px solid var(--rand);border-radius:12px;padding:14px;cursor:pointer;font-weight:700}
+.keuze button[aria-pressed=true]{border-color:var(--accent);background:var(--licht)}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input[type=date],textarea{width:100%;padding:12px;border:1px solid #c6c9d3;border-radius:10px;background:#fff}
+.uitslag{background:var(--licht);border-left:4px solid var(--accent);border-radius:8px;padding:4px 16px;margin:16px 0}
+.groot{font-size:1.4rem;font-weight:800;margin:8px 0}
+.knop{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer}
+a{color:var(--accent)}
+footer,.klein{font-size:.85rem;color:var(--zacht)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div>Hoe lang heb ik nog?</div></header>
+<main>
+<h1>Tot wanneer kun je nog reageren?</h1>
+<p>Kies wat er speelt, vul de datum in en je ziet je termijn, met een brief die je meteen kunt kopiëren. Voor aankopen als consument bij een professionele verkoper in België.</p>
+
+<div class="keuze">
+<button id="k1" aria-pressed="false">Online aankoop terugsturen</button>
+<button id="k2" aria-pressed="false">Toestel of product kapot</button>
+</div>
+
+<section id="s1" class="kaart" hidden>
+<label for="d1">Wanneer heb je het pakket ontvangen?</label>
+<input type="date" id="d1">
+<div id="u1" aria-live="polite"></div>
+<h2>Goed om te weten</h2>
+<ul>
+<li>Je hoeft geen reden te geven. Verwittig de verkoper binnen de termijn, daarna heb je nog 14 dagen om terug te sturen.</li>
+<li>Webshops moeten sinds 14 augustus 2026 een herroepingsfunctie aanbieden op hun site of app.</li>
+<li>Heeft de verkoper je niet correct over dit recht ingelicht, dan wordt de termijn met 12 maanden verlengd.</li>
+<li>Er zijn uitzonderingen, zoals maatwerk, bederfbare producten en geopende hygiëneproducten.</li>
+<li>Dit geldt niet voor een gewone aankoop in de winkel.</li>
+</ul>
+<p class="klein">Bronnen: <a href="https://economie.fgov.be/nl/themas/verkoop/vormen-van-verkoop/verkoop-op-afstand/verkoop-op-afstand">FOD Economie</a>, <a href="https://news.economie.fgov.be/270128-een-impulsieve-online-aankoop-er-is-een-weg-terug/">FOD Economie nieuws</a>, <a href="https://www.test-aankoop.be/familie-prive/webshops/dossier/afzien-van-een-aankoop-een-automatisch-recht">Test Aankoop</a></p>
+</section>
+
+<section id="s2" class="kaart" hidden>
+<label for="d2">Wanneer is het geleverd of heb je het meegenomen?</label>
+<input type="date" id="d2">
+<label><input type="checkbox" id="oud"> Tweedehands, en de verkoper zei duidelijk dat de garantie korter is</label>
+<label for="d3">Wanneer merkte je het gebrek? (als je dat al weet)</label>
+<input type="date" id="d3">
+<div id="u2" aria-live="polite"></div>
+<h2>Goed om te weten</h2>
+<ul>
+<li>Richt je tot de verkoper, niet tot de fabrikant of koerier.</li>
+<li>Meld het gebrek zo snel mogelijk, en zeker binnen 2 maanden nadat je het merkte.</li>
+<li>Sinds 3 oktober 2026 kan wie onder garantie laat herstellen in plaats van vervangen een jaar extra garantie krijgen. Vraag de verkoper of dat voor jouw aankoop geldt.</li>
+</ul>
+<p class="klein">Bronnen: <a href="https://news.economie.fgov.be/270545-garantie-je-hebt-meer-rechten-dan-je-denkt/">FOD Economie</a>, <a href="https://news.economie.fgov.be/214976-wettelijke-garantie-consument-is-beter-beschermd/">FOD Economie nieuws</a>, <a href="https://repairshare.be/2026/11/03/recht-op-herstel-in-belgie-laat-gestart-nu-doorzetten/">Repair &amp; Share</a></p>
+</section>
+
+<section id="brief" class="kaart" hidden>
+<h2>Kant-en-klare brief</h2>
+<textarea id="tekst" rows="13"></textarea>
+<p><button class="knop" id="kopie">Kopieer de brief</button></p>
+</section>
+</main>
+<footer>Onafhankelijke site. Dit is algemene informatie, geen juridisch advies. Regels gecontroleerd op 10 december 2026.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const lees=v=>{if(!v)return null;const[j,m,d]=v.split('-').map(Number);return j<2000?null:new Date(j,m-1,d,12)};
+const nu=new Date();const vandaag=new Date(nu.getFullYear(),nu.getMonth(),nu.getDate(),12);
+const toon=d=>d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const kort=d=>d?d.toLocaleDateString('nl-BE'):'[datum]';
+const plusDagen=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const plusMaanden=(d,n)=>{const r=new Date(d.getFullYear(),d.getMonth()+n,1,12);const max=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),max));return r};
+const rest=e=>{const n=Math.round((e-vandaag)/864e5);return n<0?'Deze datum is voorbij.':n===0?'Dat is vandaag.':'Nog '+n+(n===1?' dag.':' dagen.')};
+const blok=(kop,e,extra='')=>`<div class="uitslag"><p>${kop}</p><p class="groot">${toon(e)}</p><p>${rest(e)}${extra}</p></div>`;
+const fout=t=>`<div class="uitslag"><p>${t}</p></div>`;
+let keuze=0;
+function reken(){
+  if(keuze===1){
+    const d=lees($('d1').value);let h='';
+    if(d&&d>vandaag)h=fout('Kies een datum van vandaag of vroeger.');
+    else if(d){const e=plusDagen(d,14);const weekend=e.getDay()%6===0?' Dit valt in het weekend. De termijn schuift dan in principe op, maar wacht daar niet op.':'';
+      h=blok('Verwittig de verkoper ten laatste op:',e,weekend);
+      if(e<vandaag)h+=fout('Te laat? Kijk hieronder of de uitzondering van 12 maanden geldt. Is het product kapot, kies dan de garantie.');}
+    $('u1').innerHTML=h;
+    $('tekst').value=`Beste,\n\nIk herroep mijn aankoop op afstand.\nBestelnummer: [nummer]\nProduct: [omschrijving]\nOntvangen op: ${kort(d)}\n\nGelieve mijn herroeping te bevestigen en het betaalde bedrag terug te storten.\n\nMet vriendelijke groeten,\n[naam en adres]\nDatum: ${kort(vandaag)}`;
+  }else if(keuze===2){
+    const d=lees($('d2').value),g=lees($('d3').value),jaren=$('oud').checked?1:2;let h='';
+    if((d&&d>vandaag)||(g&&g>vandaag))h=fout('Kies een datum van vandaag of vroeger.');
+    else if(d&&g&&g<d)h=fout('Het gebrek kan niet vóór de levering liggen.');
+    else if(d){const e=plusMaanden(d,12*jaren);
+      h=blok(`Je wettelijke garantie van ${jaren} jaar loopt tot:`,e);
+      if(g&&g>e)h+=fout('Je merkte het gebrek na die datum. Kijk of er een extra garantie van de verkoper of fabrikant is.');
+      else if(g)h+=blok('Meld dit gebrek zo snel mogelijk, ten laatste op:',plusMaanden(g,2));}
+    $('u2').innerHTML=h;
+    $('tekst').value=`Beste,\n\nIk meld een gebrek en doe een beroep op de wettelijke garantie.\nProduct: [omschrijving]\nAankoopbewijs: [factuur- of bestelnummer]\nGeleverd op: ${kort(d)}\nGebrek vastgesteld op: ${kort(g)}\nProbleem: [wat er misgaat]\n\nIk vraag een kosteloze herstelling of vervanging. Gelieve binnen 14 dagen te antwoorden.\n\nMet vriendelijke groeten,\n[naam en adres]\nDatum: ${kort(vandaag)}`;
+  }
+}
+function kies(n){keuze=n;[1,2].forEach(i=>{$('s'+i).hidden=i!==n;$('k'+i).setAttribute('aria-pressed',i===n)});$('brief').hidden=false;reken()}
+$('k1').onclick=()=>kies(1);$('k2').onclick=()=>kies(2);
+['d1','d2','d3','oud'].forEach(i=>$(i).addEventListener('input',reken));
+$('kopie').onclick=()=>navigator.clipboard.writeText($('tekst').value).then(()=>{$('kopie').textContent='Gekopieerd'},()=>{$('tekst').select()});
+</script>
+</body>
+</html>
